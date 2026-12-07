@@ -1,5 +1,10 @@
 # Release checklist
 
+> [!NOTE]
+> This is upstream's release process. The fork pmarreck/bat publishes no
+> releases, and the GitHub Actions workflows this checklist relies on are
+> removed here; its CI is Mechatron Prime (see the README).
+
 ## Version bump
 
 - [ ] Update version in `Cargo.toml`. Run `cargo build` to update `Cargo.lock`.

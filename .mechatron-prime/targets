@@ -1,0 +1,7 @@
+# Mechatron Prime CI builds these flake checks for every push to master.
+# The build with the full cargo test suite:
+checks.x86_64-linux.default
+# cargo fmt --check:
+checks.x86_64-linux.fmt
+# cargo clippy --all-targets --all-features -D warnings:
+checks.x86_64-linux.clippy

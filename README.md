@@ -1,9 +1,7 @@
 <p align="center">
   <img src="doc/logo-header.svg" alt="bat - a cat clone with wings"><br>
-  <a href="https://github.com/sharkdp/bat/actions?query=workflow%3ACICD"><img src="https://github.com/sharkdp/bat/workflows/CICD/badge.svg" alt="Build Status"></a>
   <img src="https://img.shields.io/crates/l/bat.svg" alt="license">
-  <a href="https://crates.io/crates/bat"><img src="https://img.shields.io/crates/v/bat.svg?colorB=319e8c" alt="Version info"></a>
-  <a href="https://score.getplumber.io/github.com/sharkdp/bat"><img src="https://score.getplumber.io/github.com/sharkdp/bat.svg" alt="plumber score"></a><br>
+  <a href="https://crates.io/crates/bat"><img src="https://img.shields.io/crates/v/bat.svg?colorB=319e8c" alt="Version info"></a><br>
   A <i>cat(1)</i> clone with syntax highlighting and Git integration.
 </p>
 
@@ -19,6 +17,34 @@
   [<a href="doc/README-ko.md">한국어</a>]
   [<a href="doc/README-ru.md">Русский</a>]
 </p>
+
+### About this fork
+
+This is [pmarreck/bat](https://github.com/pmarreck/bat), a fork of
+[sharkdp/bat](https://github.com/sharkdp/bat) that tracks upstream's `master`
+and adds one change: `--strip-ansi=auto` keeps the input's own formatting. As
+a man page reader, bat strips the page's escape sequences before syntax
+highlighting and re-applies them afterwards, so man's bold, underline and OSC 8
+hyperlinks (groff 1.23 and later emit them, and coreutils' pages link every
+option) survive together with bat's colors, with no fragments such as `22m` or
+`]8;;` ([sharkdp/bat#3724](https://github.com/sharkdp/bat/issues/3724)). It
+builds on [sharkdp/bat#3792](https://github.com/sharkdp/bat/pull/3792), adapted
+to current `master`.
+
+```bash
+export MANPAGER="bat -plman --strip-ansi=auto"
+```
+
+Build it with Nix (`nix build github:pmarreck/bat`) or use the flake's
+`packages.<system>.default`.
+
+Continuous integration: upstream's GitHub Actions workflows are removed here.
+Mechatron Prime CI builds the flake checks listed in `.mechatron-prime/targets`
+for every push to `master`: the build with the full test suite,
+`cargo fmt --check`, and `cargo clippy` with warnings as errors. `./test` builds
+the same checks locally.
+
+[![Mechatron Prime CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fthelio-nixos.tail66c90.ts.net%2Fbadges%2Fbat.json&style=for-the-badge)](https://thelio-nixos.tail66c90.ts.net/mechatron-prime/)
 
 ### Syntax highlighting
 

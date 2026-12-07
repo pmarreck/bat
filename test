@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The complete local test run: builds the same flake checks Mechatron Prime CI
+# builds (.mechatron-prime/targets) for this machine's system. The package
+# check compiles bat and runs the full cargo test suite.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+system=$(nix eval --impure --raw --expr builtins.currentSystem)
+exec nix build --no-link --print-build-logs \
+	".#checks.$system.default" ".#checks.$system.fmt" ".#checks.$system.clippy" "$@"

@@ -24,10 +24,10 @@ A changelog entry is not necessary when:
   - fixing typos
 
 >[!NOTE]
-> For PRs, a CI workflow verifies that a suitable changelog entry is
-> added. If such an entry is missing, the workflow will fail. If your
-> changes do not need an entry to the changelog (see above), that
-> workflow failure can be disregarded.
+> In this fork (pmarreck/bat), upstream's GitHub Actions workflows, including
+> the one that checks for a changelog entry, are removed. Mechatron Prime CI
+> builds the flake checks listed in `.mechatron-prime/targets` for every push
+> to `master` (see the README), and `./test` builds them locally.
 
 
 ### Changelog entry format
